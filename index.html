@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPass Pro | Gerador & Auditor de Vazamentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>CyberPass <span>PRO</span></h1>
+            <p>Gerador Criptográfico & Auditoria de Vazamentos</p>
+        </header>
+
+        <div class="password-box">
+            <input type="text" id="passwordInput" placeholder="Gere ou digite uma senha..." autocomplete="off">
+            <button id="copyBtn" title="Copiar senha">Copiar</button>
+        </div>
+
+        <!-- Alerta de Vazamento Real (HIBP API) -->
+        <div id="breachStatus" class="breach-box">
+            🔍 Aguardando análise de vazamentos...
+        </div>
+
+        <section class="security-panel">
+            <div class="strength-header">
+                <span>Nível de Segurança:</span>
+                <strong id="strengthText">Aguardando senha...</strong>
+            </div>
+            <div class="progress-bar">
+                <div id="strengthBar" class="fill"></div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="label">Entropia Real</span>
+                    <strong id="entropyValue">0 bits</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="label">Quebra (Força Bruta)</span>
+                    <strong id="crackTime">-</strong>
+                </div>
+            </div>
+
+            <ul id="feedbackList" class="feedback-list"></ul>
+        </section>
+
+        <!-- Seletor de Modo -->
+        <div class="mode-tabs">
+            <button id="modeRandomBtn" class="tab-btn active">Senha Aleatória</button>
+            <button id="modePassphraseBtn" class="tab-btn">Frase-Senha</button>
+        </div>
+
+        <section class="controls">
+            <div class="control-group">
+                <label for="lengthSlider"><span id="sliderLabel">Tamanho da Senha:</span> <span id="lengthValue">16</span></label>
+                <input type="range" id="lengthSlider" min="6" max="64" value="16">
+            </div>
+
+            <div id="randomOptions" class="checkboxes">
+                <label><input type="checkbox" id="includeUpper" checked> Maiúsculas (A-Z)</label>
+                <label><input type="checkbox" id="includeLower" checked> Minúsculas (a-z)</label>
+                <label><input type="checkbox" id="includeNumbers" checked> Números (0-9)</label>
+                <label><input type="checkbox" id="includeSymbols" checked> Símbolos (!@#$)</label>
+            </div>
+
+            <button id="generateBtn" class="primary-btn">Gerar Senha Segura</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
